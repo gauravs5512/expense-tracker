@@ -15,13 +15,22 @@ No test suite is configured.
 
 ## Architecture
 
-This is a single-file React app — all logic lives in `src/App.jsx`. There are no sub-components, routing, or external state management.
+The app is split into four components. `App.jsx` is the only stateful root — it owns `transactions` and passes data/callbacks down.
 
-**State in `App.jsx`:**
-- `transactions` — array of `{ id, description, amount, type, category, date }`. `amount` is stored as a string (known bug: arithmetic on it produces string concatenation instead of numeric sums).
-- `filterType` / `filterCategory` — controls which transactions are shown in the table.
-- The add-transaction form has its own controlled-input state (`description`, `amount`, `type`, `category`).
+| Component | File | Owns state | Props |
+|---|---|---|---|
+| `App` | `App.jsx` | `transactions` | — |
+| `Summary` | `Summary.jsx` | none | `transactions` |
+| `TransactionForm` | `TransactionForm.jsx` | form fields | `onAdd` |
+| `TransactionList` | `TransactionList.jsx` | `filterType`, `filterCategory` | `transactions` |
 
-**Categories** are a hardcoded array: `["food", "housing", "utilities", "transport", "entertainment", "salary", "other"]`.
+**Data flow:**
+- `App` passes `transactions` to `Summary` and `TransactionList`.
+- `App` passes `handleAdd` as `onAdd` to `TransactionForm`, which builds the transaction object and calls it.
+- `TransactionList` manages its own filter state internally.
+
+**Transaction shape:** `{ id, description, amount (number), type ("income"|"expense"), category, date (YYYY-MM-DD) }`
+
+**Categories** are a hardcoded array defined in both `TransactionForm` and `TransactionList`: `["food", "housing", "utilities", "transport", "entertainment", "salary", "other"]`.
 
 **No persistence** — state resets on page reload.
