@@ -1,4 +1,17 @@
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Cell, ResponsiveContainer } from 'recharts';
+
+const COLORS = ['#6366f1', '#f59e0b', '#10b981', '#ef4444', '#3b82f6', '#ec4899', '#8b5cf6'];
+
+const renderLegend = (data) => (
+  <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', listStyle: 'none', padding: 0, margin: '8px 0 0', justifyContent: 'center' }}>
+    {data.map((entry, index) => (
+      <li key={entry.name} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12 }}>
+        <span style={{ width: 10, height: 10, borderRadius: 2, background: COLORS[index % COLORS.length], display: 'inline-block' }} />
+        {entry.name}
+      </li>
+    ))}
+  </ul>
+);
 
 function ExpenseChart({ transactions }) {
   const expensesByCategory = transactions
@@ -23,9 +36,14 @@ function ExpenseChart({ transactions }) {
           <XAxis dataKey="name" tick={{ fontSize: 12 }} />
           <YAxis tickFormatter={(v) => `$${v}`} tick={{ fontSize: 12 }} />
           <Tooltip formatter={(value) => [`$${value.toFixed(2)}`, 'Amount']} />
-          <Bar dataKey="value" fill="#6366f1" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="value" radius={[4, 4, 0, 0]}>
+            {data.map((_, index) => (
+              <Cell key={index} fill={COLORS[index % COLORS.length]} />
+            ))}
+          </Bar>
         </BarChart>
       </ResponsiveContainer>
+      {renderLegend(data)}
     </div>
   );
 }
