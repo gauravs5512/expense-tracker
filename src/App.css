@@ -146,3 +146,17 @@ th {
   font-size: 12px;
   color: #333;
 }
+
+.chart-card {
+  border: 1px solid #ddd;
+  padding: 16px;
+  background: #fff;
+  margin-bottom: 24px;
+}
+
+.chart-card h2 {
+  font-size: 14px;
+  color: #888;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
